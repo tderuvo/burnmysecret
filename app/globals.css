@@ -1,0 +1,313 @@
+/* ═══════════════════════════════════════════════
+   Burn My Secret — Global Styles
+   ═══════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0c0a09;
+  --surface:   #1c1917;
+  --surface-2: #292524;
+  --border:    rgba(255,255,255,0.06);
+  --border-2:  rgba(255,255,255,0.1);
+  --flame:     #f97316;
+  --flame-2:   #ef4444;
+  --ember:     #fbbf24;
+  --text:      #fafaf9;
+  --muted:     #78716c;
+  --muted-2:   #a8a29e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ── Ambient background ────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(249,115,22,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 20%  20%, rgba(239,68,68,0.05)  0%, transparent 55%),
+    radial-gradient(ellipse 50% 35% at 80%  10%, rgba(251,191,36,0.04) 0%, transparent 55%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Header ────────────────────────────────── */
+.site-header {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2.5rem 2rem 1rem;
+  flex-direction: column; text-align: center;
+}
+
+.site-logo {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800; letter-spacing: -1px;
+  color: var(--text); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 0.5rem;
+}
+.site-logo span {
+  background: linear-gradient(135deg, var(--flame), var(--flame-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.site-tagline {
+  font-size: 0.88rem; color: var(--muted); letter-spacing: 0.02em;
+}
+
+/* ── Share button ──────────────────────────── */
+.share-btn {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 50;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--flame), var(--flame-2));
+  color: white; font-family: inherit; font-size: 0.92rem; font-weight: 700;
+  padding: 14px 24px; border: none; border-radius: 100px; cursor: pointer;
+  box-shadow: 0 4px 30px rgba(249,115,22,0.45);
+  transition: transform .2s, box-shadow .2s;
+}
+.share-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 40px rgba(249,115,22,0.55);
+}
+
+/* ── Stats bar ─────────────────────────────── */
+.stats-bar {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 2rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stats-bar strong { color: var(--text); font-weight: 600; }
+
+/* ── Feed ──────────────────────────────────── */
+.feed-container {
+  position: relative; z-index: 1;
+  flex: 1;
+  max-width: 680px; width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 8rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+
+.feed-empty {
+  text-align: center; padding: 4rem 2rem; color: var(--muted);
+}
+.feed-empty p { font-size: 1rem; margin-bottom: 0.5rem; }
+.feed-empty span { font-size: 0.85rem; }
+
+/* ── Secret Card ───────────────────────────── */
+.secret-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem 1.6rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .4s ease, transform .4s ease, border-color .2s;
+}
+.secret-card.visible {
+  opacity: 1; transform: translateY(0);
+}
+.secret-card:hover {
+  border-color: var(--border-2);
+}
+.secret-card.burning {
+  border-color: rgba(249,115,22,0.2);
+  background: linear-gradient(135deg, rgba(249,115,22,0.04), var(--surface));
+}
+.secret-card.burning:hover {
+  border-color: rgba(249,115,22,0.4);
+}
+
+.burn-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; font-weight: 600;
+  color: var(--flame); letter-spacing: 0.04em;
+  margin-bottom: 0.85rem;
+}
+
+.secret-text {
+  font-size: 1.05rem; line-height: 1.72;
+  color: var(--text); font-weight: 400;
+  margin-bottom: 1.2rem;
+  white-space: pre-wrap; word-break: break-word;
+}
+
+.secret-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+
+.secret-time {
+  font-size: 0.73rem; color: var(--muted);
+}
+
+.metoo-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--muted-2); font-family: inherit; font-size: 0.78rem; font-weight: 500;
+  padding: 6px 14px; border-radius: 100px; cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .15s;
+}
+.metoo-btn:hover {
+  background: rgba(249,115,22,0.08);
+  border-color: rgba(249,115,22,0.3);
+  color: var(--flame); transform: scale(1.03);
+}
+.metoo-btn.reacted {
+  background: rgba(249,115,22,0.1);
+  border-color: rgba(249,115,22,0.35);
+  color: var(--flame); cursor: default;
+}
+.metoo-btn.reacted:hover { transform: none; }
+
+/* ── New secrets banner ────────────────────── */
+.new-secrets-btn {
+  position: sticky; top: 1rem; z-index: 20;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--flame);
+  color: white; font-family: inherit; font-size: 0.82rem; font-weight: 700;
+  padding: 10px 20px; border: none; border-radius: 100px; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(249,115,22,0.4);
+  transition: transform .15s;
+  margin: 0 auto 1rem; width: fit-content;
+  animation: slide-down .3s ease;
+}
+.new-secrets-btn:hover { transform: scale(1.03); }
+@keyframes slide-down { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── Modal ─────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 1rem;
+  animation: fade-in .2s ease;
+}
+@keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: 24px 24px 20px 20px;
+  width: 100%; max-width: 560px;
+  padding: 2rem;
+  animation: slide-up .3s ease;
+}
+@keyframes slide-up { from { transform:translateY(30px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+.modal-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.modal-header h2  { font-size: 1.2rem; font-weight: 700; margin-bottom: 3px; }
+.modal-header p   { font-size: 0.8rem; color: var(--muted); }
+.modal-close {
+  background: rgba(255,255,255,0.06); border: none;
+  color: var(--muted); font-size: 0.9rem; width: 32px; height: 32px;
+  border-radius: 50%; cursor: pointer; transition: background .2s, color .2s;
+  flex-shrink: 0;
+}
+.modal-close:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+
+.textarea-wrap { position: relative; margin-bottom: 1rem; }
+.secret-input {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); font-family: inherit; font-size: 1rem; line-height: 1.65;
+  padding: 14px 16px 32px; border-radius: 14px; outline: none; resize: none;
+  transition: border-color .2s;
+}
+.secret-input::placeholder { color: var(--muted); opacity: 0.6; }
+.secret-input:focus { border-color: rgba(249,115,22,0.45); }
+
+.char-count {
+  position: absolute; bottom: 10px; right: 14px;
+  font-size: 0.72rem; color: var(--muted);
+}
+.char-count.warn { color: var(--flame-2); }
+
+.modal-error {
+  font-size: 0.8rem; color: #fca5a5;
+  background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2);
+  padding: 8px 12px; border-radius: 9px; margin-bottom: 1rem;
+}
+
+/* Burn options */
+.burn-options { margin-bottom: 1.4rem; }
+.burn-label {
+  display: block; font-size: 0.72rem; font-weight: 600;
+  color: var(--muted); letter-spacing: 0.07em; text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+.burn-btns { display: flex; gap: 8px; }
+.burn-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 8px; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.burn-btn:hover { border-color: rgba(249,115,22,0.3); }
+.burn-btn.selected {
+  background: rgba(249,115,22,0.1);
+  border-color: rgba(249,115,22,0.5);
+}
+.burn-btn-label {
+  font-size: 0.85rem; font-weight: 600; color: var(--text);
+}
+.burn-btn-sub {
+  font-size: 0.68rem; color: var(--muted);
+}
+
+.submit-secret-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--flame), var(--flame-2));
+  color: white; font-family: inherit; font-size: 1rem; font-weight: 700;
+  border: none; border-radius: 14px; cursor: pointer;
+  box-shadow: 0 4px 24px rgba(249,115,22,0.35);
+  transition: opacity .2s, transform .15s;
+  margin-bottom: 1rem;
+}
+.submit-secret-btn:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+.submit-secret-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.modal-disclaimer {
+  font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.6;
+}
+
+/* Modal success state */
+.modal-success {
+  text-align: center; padding: 2rem 1rem;
+}
+.modal-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.modal-success h2   { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+.modal-success p    { font-size: 0.9rem; color: var(--muted); }
+
+/* ── Footer ────────────────────────────────── */
+.site-footer {
+  position: relative; z-index: 1;
+  padding: 1.5rem 2rem; color: var(--muted);
+  font-size: 0.72rem; text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ────────────────────────────── */
+@media (max-width: 600px) {
+  .modal { border-radius: 20px 20px 0 0; }
+  .modal-overlay { padding: 0; align-items: flex-end; }
+  .burn-btns { gap: 6px; }
+  .share-btn { bottom: 1.2rem; right: 1.2rem; font-size: 0.85rem; padding: 12px 20px; }
+}
